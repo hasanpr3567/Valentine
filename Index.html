@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffe6eb;
+        }
+
+        .box {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background: #ccc;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Will you be my Valentine? 💝</h1>
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no">No 💔</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function yesClick() {
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                background:#ffe6eb;
+                font-family:Arial;
+                text-align:center;">
+                <h1>Yayyy! 💕🥰<br>You just made me the happiest!</h1>
+            </div>`;
+    }
+</script>
+
+</body>
+</html>
